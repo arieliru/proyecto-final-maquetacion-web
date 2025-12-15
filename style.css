@@ -1,0 +1,237 @@
+
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*ESTO MANTIENE EL ANCHO Y EL ALTO A PESAR DE PADDING Y BORDER*/
+    font-family: "Inconsolata", Monospace;
+    list-style: none; /*quita los puntos y decoración de las listas*/
+    text-decoration: none; /*quita las líneas de los enlaces*/ 
+    color: white;
+}
+body{
+    background-color: black; /* TO DO borrar cuando tengamos el fondo final*/
+    
+}
+header {
+  position: fixed; /*Esto hace que el header se quede fijo en la parte superior*/
+  right: 0;
+  top: 0;
+  z-index: 100; /*Esto hace que el header esté por encima de otros elementos*/
+  width: 100%;
+  display: flex; /*esto hace que los elementos se pongan en línea*/
+  align-items: center; /*centra verticalmente*/
+  justify-content: space-between; /*esto hace que los elementos se separen*/
+  padding: 15px 3%; /*espaciado interno*/
+  background-color: transparent; /*fondo transparente*/
+}
+.logo{
+  font-size: 30px;
+  font-weight: 800px; /*Este es el grueso de las letras*/
+  border: solid white;
+}
+.navlist{
+  display: flex; /*esto sirve para que los elementos d ela lista UL se pongan en línea*/
+}
+.navlist a{
+  margin-left: 60px; /*espaciado entre los enlaces*/
+  font-size: 15px;
+  font-weight: 600px;
+  border-bottom: 2px solid transparent; /*este es un subrayado transparente*/
+  transition: all .5s ease; /*esto hace que la transición sea suave*/
+}
+.navlist a:hover{
+  border-bottom: 2px solid white; /*este es un subrayado blanco al pasar el ratón*/
+
+} 
+
+
+
+  #menu-icon{
+    display: none; /*esto oculta el icono del menú por defecto*/
+    font-size: 35px;
+    z-index: 101; /*esto hace que el icono esté por encima del menú*/
+    cursor: pointer; /*esto hace que el cursor cambie a una mano al pasar porr encima*/
+  }
+ #menu-toggle{
+  display:none; /*esto oculta el checkbox*/
+ }
+ .menu-icon-action{
+  display: none;/*esto es para que no se le pueda hacer click*/
+ }
+ .hero{
+  height:100%;
+  width:100%;
+  min-height: 100vh;
+  background: linear-gradient(245.59deg, #31494e 0%, #385e70 25%, #131313 75%);
+  position: relative; /*para que sea relativo al contenedor(nos permite usar top, bottom, left y right)*/
+  display:grid; /*paraque el hero se pueda dividir en dos columnas*/
+  grid-template-columns: 1fr 1fr; /*las 2 columnas*/
+  align-items: center; /*para alinear verticalmente al hero*/
+  gap:2rem; /*para que haya espacio entre columnas*/
+ }
+ section{
+  padding: 0 8%;
+ }
+ .hero-text h5{
+  font-size: 30px;;
+  font-weight: 400;
+  margin-bottom: 25px;
+ }
+ .hero-text h1{
+  font-family: "Roboto mono", monospace;
+  font-size: 30px;
+  line-height:1;
+  margin: 0 0 30px;
+ }
+ .hero-text h4{
+  font-size:18px;
+  font-weight:600;
+  margin-top:10px;
+ }
+ .hero-text p{
+  font-size: 80%;
+  margin-bottom: 40px;
+  line-height: 1.9;
+ }
+ .hero-img img{
+  width: 400px;
+  margin: 10% 0 0 10%;
+  height: auto;
+  transition: all 5s linear; /*esto hace que la transición sea lineal*/
+ }
+.hero-img img:hover{
+  width: 450px;
+  opacity: 0.6; /*esto hace que la imagen se vea más clara al pasar el ratón*/
+}
+.hero-text a{
+  display: inline-block; /*esto hace que el enlace se comporte como un bloque*/
+  background-color: #4d4d4d;
+  border: 1px solid transparent;
+  padding: 15px 30px;
+  line-height: 1,4;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 30px;
+  text-transform: uppercase;
+  transition: all 5s ease;
+}
+.hero-text a:hover{
+  background-color: transparent;
+  border: 1px solid white;
+  transform: translateX(8px); /*esto hace que el botón se mueva a la derecha al pasar el ratón*/
+}
+.hero-text a.videos{
+  background-color: transparent;
+  border: 1px solid white;
+  margin-left: 20px;
+  margin-top: 20px;
+}
+.hero-text a.videos i{
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.icons{
+  position: absolute;
+  top: 50vh; /*para que quede en mitad de pantalla*/
+  padding: 0 3%;
+  transform: translateY(-50%); /*para que quede en mitad de pantalla*/
+}
+.icons i{
+  display: block;/*this hace que los iconos se pongan en columna*/
+  margin: 26px 0;
+  font-size: 24px;
+  transition: all 0.5s ease;
+
+}
+.icons i:hover{
+  color: #4d4d4d;
+  transform: translateY(-5px); /*esto hace que el icono se mueva hacia arriba al pasar el ratón*/
+}
+.scroll-down{
+  position: absolute;
+  bottom: 6%;
+  right: 3%;
+}
+.scroll-down i{
+  display: block;
+  padding: 12px;
+  font-size: 25px;
+  background-color: #21383d;
+  border-radius: 30px;
+  transition: all .5s ease;
+
+}
+.scroll-down i:hover{
+  transform: translateX(-5px); /*esto hace que el icono se mueva a la izquierda al pasar el ratón*/
+
+}
+/*acà vamos a hacer mediaqueries para que la web sea responsive, en celulares y tablets*/
+@media (max-width: 992px){
+
+  section{
+    padding: 0 3%;
+    transition .2s; /*para que al mover la página, se acomode sola*/
+  }
+  .hero-text{
+    padding-top: 0;
+  }
+  .hero-img{
+    text-align: center;
+  }
+  .hero-img img{
+    width: 300px;
+    margin: 0;
+  }
+  .hero-text p{
+    font-size: 70%;
+  }
+  .icons{
+    display: none; /*para que no se vean los iconos en pantallas pequeñas*/
+  }
+  
+  .scroll-down{
+    display: none;
+  }
+}
+@media (max-width: 768px){
+.menu-icon-action{
+  display: flex; /*para que se vea el icono del menú*/
+}
+#menu-icon{
+  display: block; /*para que se vea el icono del menú*/
+}
+.hero-text{
+  text-align: center;
+  padding-top: 100px;
+}
+.hero-img img{
+  margin: 0;
+}
+.hero{
+  min-height: 100vh;
+  height: auto;
+  gap: 1rem;
+  grid-template-columns: 1fr; /*para que el hero sea una sola columna*/
+}
+
+.navlist{
+  position: absolute; /*para que se ponga sobre encima*/
+  top: 100%;
+  right: -100%;
+  width: 200px;
+  height: 180px;
+  background-color: #07062b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  transition: all .4s ease-all; /*para que la transición sea suave*/
+}
+.navlist a{
+display: block;
+margin: 7px 0; 
+}
+#menu-toggle:checked + label.menu-icon-action + ul{
+  right: 0; /*para que el menú se vea cuando se clickea el icono*/
+}
+}
